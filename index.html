@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live weather dashboard with current conditions and a five-day forecast.">
+  <title>Ajandhan | Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AJANDHAN'S WEATHER APP</p>
+        <h1>Weather Dashboard</h1>
+      </div>
+      <div class="live-tag"><span></span> LIVE WEATHER</div>
+    </header>
+
+    <section class="search-panel" aria-label="Search city weather">
+      <form id="searchForm">
+        <label class="sr-only" for="cityInput">Enter city name</label>
+        <input id="cityInput" type="text" placeholder="Search a city (e.g. Puducherry)" value="Puducherry" autocomplete="off">
+        <button id="searchBtn" type="submit">Search</button>
+      </form>
+      <p class="hint">Search for a city to see its current weather and five-day forecast.</p>
+    </section>
+
+    <p id="status" class="status" role="status">Loading weather...</p>
+
+    <section id="weatherContent" hidden>
+      <div class="current-card">
+        <div class="current-main">
+          <p id="location" class="location">Puducherry, India</p>
+          <p id="date" class="date"></p>
+          <div class="current-temp-row">
+            <span id="weatherIcon" class="weather-icon" aria-hidden="true">☀️</span>
+            <div>
+              <p class="temperature"><span id="temperature">--</span><span>°C</span></p>
+              <p id="condition" class="condition">Clear sky</p>
+            </div>
+          </div>
+        </div>
+        <div class="details">
+          <div class="detail"><span>Feels like</span><strong><span id="feelsLike">--</span>°C</strong></div>
+          <div class="detail"><span>Humidity</span><strong><span id="humidity">--</span>%</strong></div>
+          <div class="detail"><span>Wind speed</span><strong><span id="wind">--</span> km/h</strong></div>
+        </div>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <h2>5-Day Forecast</h2>
+          <span>Daily outlook</span>
+        </div>
+        <div id="forecast" class="forecast-grid"></div>
+      </section>
+      <p class="source-note">Weather data provided by Open-Meteo. Forecast values are estimates.</p>
+    </section>
+
+    <footer>Built with HTML, CSS & JavaScript · Fetch API</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
